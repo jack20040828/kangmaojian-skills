@@ -4,9 +4,7 @@
 
 #### 我在建筑施工图内审工作中反复使用并通过匿名回归测试的 Agent Skills
 
-这里公开两套彼此分离的建筑工作流。一套负责从图纸事实和合法取得的本地规范中形成新的建筑专业审查结论；另一套只负责忠实整理审查人已经形成的意见、证据和 Word 成果。
-
-仓库只包含 Skill 指令、脚本、匿名测试和已脱敏范本，不包含规范全文、项目图纸、客户资料、真实审查报告或私人知识索引。
+这里分享我在建筑内审中使用的三个 Skill。建筑识图负责查图，建筑施工图审查负责根据图纸和依据提出初审意见，审查意见整理负责整理已确认的意见。建筑识图附自研程序和源代码。项目图纸、规范全文、私人索引、字体与商业 CAD 软件均不随包提供。
 
 ## 📋 目录
 
@@ -14,6 +12,7 @@
 |---|---|---|
 | 🏢 [building-review（建筑施工图审查）](#-building-review建筑施工图审查) | 逐张盘点建筑图纸，以事实台账、规范证据和质量门禁形成新的建筑专业审查意见 | [SKILL.md](building-review/SKILL.md) · [工作流程图](media/building-review-workflow.svg) |
 | 📝 [review-opinion-delivery（审查意见整理）](#-review-opinion-delivery审查意见整理) | 忠实整理审查人已有意见、图纸证据和 Word 交付，不新增技术结论 | [SKILL.md](review-opinion-delivery/SKILL.md) · [工作流程图](media/review-opinion-delivery-workflow.svg) |
+| 📐 建筑识图 V1.4 | 在普通 DWG、天正 DWG 和 PDF 中查找文字、门窗和原图位置，提取局部图 | [SKILL.md](building-drawing-reader/SKILL.md) |
 
 ## 📦 安装方式
 
@@ -34,6 +33,7 @@
 ```powershell
 python install-skill-from-github.py --repo jack20040828/kangmaojian-skills --path building-review
 python install-skill-from-github.py --repo jack20040828/kangmaojian-skills --path review-opinion-delivery
+python install-skill-from-github.py --repo jack20040828/kangmaojian-skills --path building-drawing-reader
 ```
 
 安装后请新开一个会话，让 Agent 重新发现 Skill。
@@ -105,15 +105,35 @@ python install-skill-from-github.py --repo jack20040828/kangmaojian-skills --pat
 
 → [SKILL.md](review-opinion-delivery/SKILL.md) · [高清工作流程图](media/review-opinion-delivery-workflow.svg) · [运行要求](review-opinion-delivery/references/runtime-requirements.md)
 
+### 📐 建筑识图 V1.4 · building-drawing-reader
+
+把下面的指令发给能联网并在电脑上操作文件的 Codex 或 WorkBuddy 国内版。
+
+~~~text
+帮我安装这个建筑识图 Skill，并检测本机识图运行环境。
+
+https://github.com/jack20040828/kangmaojian-skills/tree/main/building-drawing-reader
+~~~
+
+只安装上述目录，保留全部子目录与配套程序。已有同名技能时先备份到扫描目录以外。安装后新建任务，核对加载路径及版本，运行 `scripts/start.cmd`。若客户端不支持直接从链接安装，可明确要求它将该子目录完整取到当前客户端的用户技能目录，并核对组件。安装需要网络和本地写入权限。
+
+试问「请在这份图纸里找出指定门号在平面图和门窗表中的位置，给我看两个原图局部，列出没读清的地方。」技能给出可复查的图纸事实。独立识图无需安装其他审图技能、规范库或 Word。
+
+使用 Windows 10/11 和 64 位 Python 3.12，配备 PyMuPDF、Pillow。普通 DWG 另需 pywin32 和已授权、正常启动过的完整 AutoCAD 2021–2024。天正对象需配套的天正建筑 T20 V10。已在 Windows 11、AutoCAD 2023 上实测。2021、2022、2024 已按 2021 接口编译并测试版本选择，待逐版真机验证。2025 及以后版本不在本次范围。首次加载自研组件可能遇到安全提示，请核实后自行决定，保持原有安全设置。
+
+[环境检测](building-drawing-reader/references/首次配置.md) · [自研源码](building-drawing-reader/native) · [Windows 编译脚本](build-reader.py) · [Autodesk 兼容表](https://help.autodesk.com/view/OARX/2027/ENU/?guid=GUID-A6C680F2-DE2E-418A-A182-E4884073338A)
+
+开发者可在 Windows 仓库根目录运行  `python -B build-reader.py` 重新编译。需要 .NET Framework 4.8，构建时下载并校验三个 AutoCAD.NET 24.0.0 引用包，仓库仅分发自研组件。重新编译可能改变文件指纹。建筑识图单独维护文件清单，旧版两项技能的同步不会替换它。
+
 ## 🧰 运行环境
 
 | 能力 | 主要要求 |
 |---|---|
-| 两个 Skill 通用 | Python 3.11+、`python-docx`、可渲染 DOCX 的 Microsoft Word 或 LibreOffice |
+| 审查与意见整理 | Python 3.11+、`python-docx`、可渲染 DOCX 的 Microsoft Word 或 LibreOffice |
 | building-review | `pypdf`；需要 CAD 自动化时使用 Windows、AutoCAD/Core Console，并强制经过安全包装器 |
 | review-opinion-delivery | `Pillow`、`pypdfium2`、`pypdf`；Windows 下可使用 Word COM 导出 PDF |
 
-详细依赖和环境变量见各 Skill 的 `runtime-requirements.md`。脚本负责可追溯性、格式和一致性校验，不替代建筑专业人员的技术判断，也不替代法定施工图审查。
+详细依赖和环境变量见审查和整理技能的 `runtime-requirements.md`。脚本负责可追溯性、格式和一致性校验，不替代建筑专业人员的技术判断，也不替代法定施工图审查。
 
 ## 🔒 公开边界
 

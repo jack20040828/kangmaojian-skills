@@ -1,0 +1,6 @@
+interface:
+  display_name: "建筑识图 V1.4"
+  short_description: "自动检测读图环境，清点普通 CAD、天正和 PDF，定位图元、取图并复查失读项"
+  default_prompt: "用 $building-drawing-reader 清点这套建筑图纸，按需定位、补读和取证，列出未能核实的图位。"
+policy:
+  allow_implicit_invocation: true

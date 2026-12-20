@@ -4,9 +4,7 @@
 
 #### Agent Skills repeatedly used in architectural construction-drawing review and verified with anonymous regressions
 
-This repository publishes two deliberately separate workflows. One forms new architectural review conclusions from drawing facts and lawfully obtained local standards. The other faithfully packages conclusions already authored and approved by a reviewer.
-
-The repository contains Skill instructions, scripts, anonymous tests, and privacy-scrubbed templates only. It does not include standards, project drawings, client information, real review reports, or private knowledge indexes.
+Three skills cover drawing lookup, architectural review and faithful delivery of existing review notes. The Windows reader includes our compiled helpers and source. No customer drawings, private indexes, standards, fonts or commercial CAD software are included.
 
 ## 📋 Contents
 
@@ -14,6 +12,7 @@ The repository contains Skill instructions, scripts, anonymous tests, and privac
 |---|---|---|
 | 🏢 [building-review](#-building-review) | Review architectural drawings sheet by sheet and form new, evidence-linked architectural opinions | [SKILL.md](building-review/SKILL.md) · [Workflow](media/building-review-workflow.svg) |
 | 📝 [review-opinion-delivery](#-review-opinion-delivery) | Package reviewer-authored opinions and evidence into a verified Word deliverable without changing technical conclusions | [SKILL.md](review-opinion-delivery/SKILL.md) · [Workflow](media/review-opinion-delivery-workflow.svg) |
+| 📐 building-drawing-reader V1.4 | Locate text, doors, windows and original views in DWG and PDF files | [SKILL.md](building-drawing-reader/SKILL.md) |
 
 ## 📦 Installation
 
@@ -34,6 +33,7 @@ With the official Codex installer, select the first-level skill directory:
 ```powershell
 python install-skill-from-github.py --repo jack20040828/kangmaojian-skills --path building-review
 python install-skill-from-github.py --repo jack20040828/kangmaojian-skills --path review-opinion-delivery
+python install-skill-from-github.py --repo jack20040828/kangmaojian-skills --path building-drawing-reader
 ```
 
 Start a new agent session after installation so the skills are rediscovered.
@@ -105,11 +105,28 @@ New delivery workspaces use schema v1.3 without automatically migrating older wo
 
 → [SKILL.md](review-opinion-delivery/SKILL.md) · [High-resolution workflow](media/review-opinion-delivery-workflow.svg) · [Runtime requirements](review-opinion-delivery/references/runtime-requirements.md)
 
+### 📐 building-drawing-reader · V1.4
+
+Send this request to your local Codex or mainland China WorkBuddy client with download and local file permissions.
+
+~~~text
+Install this drawing reader Skill and check my local drawing environment.
+https://github.com/jack20040828/kangmaojian-skills/tree/main/building-drawing-reader
+~~~
+
+Install only the named directory in the active user skills folder. Keep the compiled helpers and all subdirectories. Back up an existing version outside the skill folders first. Open a new task, check the loaded location and run `scripts/start.cmd`. Try “Find this door number in the plan and the schedule. Show both original views and list unknowns.” This produces drawing facts, without a compliance verdict. No review library or Word installation is required.
+
+Use 64-bit Windows 10/11 and Python 3.12 with PyMuPDF and Pillow. DWG needs pywin32 and licensed full AutoCAD 2021–2024. Native Tianzheng objects require a matching T20 V10 profile. Tested locally with Windows 11 and AutoCAD 2023. 2021/22/24 use the 2021 API and version selection tests, pending physical checks. 2025+ is outside scope. Review any unsigned component prompts yourself. Never weaken security settings.
+
+[Setup](building-drawing-reader/references/首次配置.md) · [Native source](building-drawing-reader/native) · [Windows build script](build-reader.py) · [AutoCAD compatibility](https://help.autodesk.com/view/OARX/2027/ENU/?guid=GUID-A6C680F2-DE2E-418A-A182-E4884073338A)
+
+On Windows, run  `python -B build-reader.py` with .NET Framework 4.8. This downloads three pinned AutoCAD.NET 24.0.0 reference packages. Only our binaries ship. Local rebuilds can change file hashes. The standalone reader has its own allowlist outside the two-skill synchronizer.
+
 ## 🧰 Runtime
 
 | Capability | Main requirements |
 |---|---|
-| Both skills | Python 3.11+, `python-docx`, and Microsoft Word or LibreOffice for DOCX rendering |
+| Review and delivery | Python 3.11+, `python-docx`, and Microsoft Word or LibreOffice for DOCX rendering |
 | building-review | `pypdf`; Windows plus AutoCAD/Core Console only when CAD automation is needed |
 | review-opinion-delivery | `Pillow`, `pypdfium2`, `pypdf`; Word COM export is available on Windows |
 

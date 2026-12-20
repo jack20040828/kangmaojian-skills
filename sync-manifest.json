@@ -133,6 +133,56 @@
       "ignored_files": []
     }
   },
+  "standalone_reader": {
+    "files": [
+      "SKILL.md",
+      "agents/openai.yaml",
+      "native/LocalCadReader.cs",
+      "native/LocalCadWriter.cs",
+      "native/ReaderOcr.cs",
+      "native/ReaderView.cs",
+      "references/batch.md",
+      "references/cad.md",
+      "references/capture.md",
+      "references/pdf.md",
+      "references/query.md",
+      "references/首次配置.md",
+      "scripts/ReaderOcr.exe",
+      "scripts/cad/LocalCadReader.dll",
+      "scripts/cad/LocalCadWriter.dll",
+      "scripts/cad/ReaderView.dll",
+      "scripts/cad/cad_inventory.py",
+      "scripts/cad/cad_local.py",
+      "scripts/cad/run_cad_script_safely.py",
+      "scripts/cad/t20_host.py",
+      "scripts/cad_capture_batch.py",
+      "scripts/candidates.py",
+      "scripts/doctor.py",
+      "scripts/proxy_choice.py",
+      "scripts/reader.py",
+      "scripts/reader_capture.py",
+      "scripts/reader_core.py",
+      "scripts/reader_native.py",
+      "scripts/reader_panes.py",
+      "scripts/reader_pdf.py",
+      "scripts/reader_query.py",
+      "scripts/reader_scan.py",
+      "scripts/review_env.py",
+      "scripts/save_cad_view.py",
+      "scripts/spatial.py",
+      "scripts/start.cmd",
+      "scripts/start.ps1",
+      "scripts/symbols.py",
+      "scripts/view_cache.py",
+      "scripts/view_queue.py"
+    ],
+    "sha256": {
+      "scripts/ReaderOcr.exe": "ab8c086e0b2887b20bc58d7413354ebabd350438949102f79f8841aac350041a",
+      "scripts/cad/LocalCadReader.dll": "c3e506ce9b581c13e02f9b78b5e086b13ed4414c6b920a6b5993e1dc46ddf871",
+      "scripts/cad/LocalCadWriter.dll": "fa114c9f8e308cb4a9e9ff07727a8e3653cc555def980143019535c689961631",
+      "scripts/cad/ReaderView.dll": "3ef4007a91f2f37879a87bc30343d87bb95e2227fec2dc63c8788e0bde81d770"
+    }
+  },
   "media": [
     {
       "source_skill": "building-review",
@@ -157,6 +207,7 @@
   ],
   "validation_commands": [
     ["scripts/validate_public_package.py", "."],
+    ["scripts/test_reader.py"],
     ["building-review/scripts/validate_eval_assets.py"],
     ["building-review/evals/test_civil_rule_expansion.py"],
     ["building-review/evals/test_high_frequency_rule_mapping.py"],

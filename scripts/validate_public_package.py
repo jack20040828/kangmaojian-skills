@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the public repository boundary and both Agent Skills."""
+"""Validate the public repository boundary and the three Agent Skills."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 
-SKILLS = ("building-review", "review-opinion-delivery")
-TEXT_SUFFIXES = {".md", ".py", ".ps1", ".json", ".yaml", ".yml", ".svg", ".txt"}
+SKILLS = ("building-review", "review-opinion-delivery", "building-drawing-reader")
+TEXT_SUFFIXES = {".md", ".py", ".ps1", ".json", ".yaml", ".yml", ".svg", ".txt", ".cs", ".cmd"}
 FORBIDDEN_TEXT = (
     "D:" + r"\Codex",
     "C:" + "\\Users\\",
@@ -20,6 +20,7 @@ FORBIDDEN_TEXT = (
     "小金" + "洞",
 )
 EXPECTED_LINKS = (
+    "building-drawing-reader/SKILL.md",
     "building-review/SKILL.md",
     "review-opinion-delivery/SKILL.md",
     "media/building-review-workflow.svg",
